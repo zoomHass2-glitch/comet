@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "comet"
+version = "0.7.0"
+description = "Autonomous red-team kill-chain plugin for Claude Code + OMC"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+authors = [{ name = "I7", email = "zoomHass2@icloud.com" }]
+requires-python = ">=3.10"
+keywords = ["red-team", "security", "kill-chain", "mitre-attack", "purple-team", "claude-code", "omc"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Information Technology",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Security",
+]
+dependencies = [
+  "pydantic>=2.6",
+  "duckdb>=1.0",
+  "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.4"]
+enrich = ["requests>=2.28"]   # CVE enrichment (NVD/EPSS/KEV/OSV) HTTP calls
+neo4j = ["neo4j>=5"]          # optional Neo4j KG backend
+mcp = ["mcp>=1.0"]            # MCP stdio server for Claude Desktop / Cursor
+
+[project.urls]
+Homepage = "https://github.com/zoomHass2-glitch/comet"
+Repository = "https://github.com/zoomHass2-glitch/comet"
+Issues = "https://github.com/zoomHass2-glitch/comet/issues"
+Changelog = "https://github.com/zoomHass2-glitch/comet/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["comet*"]
+exclude = ["tests*", "agents*", "skills*", "hooks*", "config*"]
+
+[project.scripts]
+comet          = "comet.cli.main:main"
+comet-mcp      = "comet.mcp.server:main"
+comet-state    = "comet.state.store:main"
+comet-roe      = "comet.sandbox.roe_check:main"
+comet-kg       = "comet.kg.duckdb_fallback:main"
+comet-sanitize = "comet.sanitize.prompt_injection:main"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+extend-exclude = ["ui"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501"]  # long lines are tolerated (see line-length + wrapped strings)

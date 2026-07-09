@@ -1,0 +1,20 @@
+Comet
+Copyright 2026 I7
+
+This product is a fork / partial reimplementation of Decepticon
+(https://github.com/PurpleAILAB/Decepticon), originally developed by
+PurpleAILAB and licensed under the Apache License, Version 2.0.
+
+The Comet project re-architects Decepticon to run natively on
+Claude Code + oh-my-claudecode (OMC), removing the LangGraph
+orchestrator, LiteLLM proxy, PostgreSQL spend database, and the
+`/var/run/docker.sock` mount that the upstream project exposed.
+
+All original Decepticon source files that were studied or referenced
+during the design of Comet remain the property of their respective
+copyright holders and are used in accordance with the Apache-2.0
+license.
+
+This NOTICE file is provided for attribution as required by Section 4
+of the Apache License, Version 2.0. It does not modify the license
+itself.

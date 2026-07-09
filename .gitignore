@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# Virtualenvs
+.venv/
+venv/
+
+# Node / Next.js
+node_modules/
+.next/
+
+# Comet state + secrets
+.omc/
+.comet.key
+*.age
+*.openssl
+*.duckdb
+*.pem
+*.key
+.env
+.env.*
+c2-state/
+c2-logs/
+
+# OS
+.DS_Store

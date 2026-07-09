@@ -1,0 +1,30 @@
+# Comet default configuration.
+# Copy to ./comet.yaml in your working directory to override per-project.
+
+sandbox:
+  mode: docker                    # docker | (future: podman, wsl-native)
+  image: kalilinux/kali-rolling   # override with IMAGE=... env in run.sh
+  network: comet_sandbox          # isolated bridge network name
+  allow_network_create: false     # run.sh refuses to auto-create unless true or ALLOW_CREATE=1
+
+kg:
+  backend: duckdb                 # duckdb | neo4j (Phase 4)
+  path: null                      # null = per-engagement kg-snapshot.duckdb
+
+vaccine:
+  auto: false                     # auto-run /comet:vaccine on every confirmed Finding
+  retry_budget: 3                 # max defender retries per Finding
+
+airgapped: false                  # disables WebFetch + remote threat-intel APIs when true
+
+sliver:
+  enabled: false                  # Phase 5 only
+  server_host: 127.0.0.1
+
+pi_sanitizer:
+  enabled: true
+  base64_threshold_bytes: 2048
+
+state:
+  encrypted: true
+  encryption: age                 # age | openssl | plaintext (not recommended)

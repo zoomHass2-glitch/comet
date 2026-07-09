@@ -1,0 +1,48 @@
+# Comet C2 teamserver — isolated Docker Compose snippet.
+#
+# Bring-up:  docker compose -f comet/c2/sliver_server_compose.yaml up -d
+# Teardown:  docker compose -f comet/c2/sliver_server_compose.yaml down
+#
+# Hardening choices:
+#   - cap_drop ALL + read_only rootfs + tmpfs /tmp (no persistence outside mounts)
+#   - separate network `comet_c2` so C2 traffic does NOT share `comet_sandbox`
+#   - listener bound to the loopback interface only (no wildcard bind);
+#     operators reach it via an out-of-band SSH tunnel or local client
+#   - no host networking, no container-runtime socket, no privileged flag
+#   - mounts are minimal: read-only config, append-only log dir
+
+services:
+  sliver-server:
+    # NOT PRODUCTION SAFE — image not pinned; verify digest via
+    # `docker pull && docker inspect` before deploying.
+    # GHCR anonymous-token lookup on 2026-04-22 for
+    # `bishopfox/sliver-server` returned HTTP 403 (token endpoint
+    # denied, image may not be published under this namespace).
+    # Upstream: https://github.com/BishopFox/sliver — resolve the
+    # canonical registry path, then pin, e.g.:
+    # image: ghcr.io/<publisher>/sliver-server@sha256:<digest>
+    image: ghcr.io/bishopfox/sliver-server:latest
+    container_name: comet-sliver-server
+    restart: "no"
+    networks:
+      - comet_c2
+    ports:
+      # Teamserver mTLS listener — LOCAL LOOPBACK ONLY.
+      - "127.0.0.1:31337:31337"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    volumes:
+      - ./c2-state:/root/.sliver:ro
+      - ./c2-logs:/var/log/sliver:rw
+    environment:
+      - SLIVER_NO_TELEMETRY=1
+
+networks:
+  comet_c2:
+    driver: bridge
+    internal: true

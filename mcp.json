@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "comet": {
+      "command": "python",
+      "args": ["-m", "comet.mcp.server"],
+      "env": {
+        "COMET_STATE_ROOT": "${HOME}/.omc/state/comet"
+      }
+    }
+  }
+}

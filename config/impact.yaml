@@ -1,0 +1,8 @@
+# Comet Impact agent configuration.
+#
+# The impact agent is DISABLED by default. Flipping this to `true` is
+# necessary but NOT sufficient — the engagement RoE must also list the
+# specific TA0040 technique in `impact_authorized_techniques` for the
+# action to proceed.
+impact:
+  enabled: false

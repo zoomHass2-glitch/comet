@@ -1,0 +1,53 @@
+# =============================================================================
+# Comet Rules of Engagement (RoE) — EXAMPLE / TEMPLATE
+# =============================================================================
+# Copy this file to ./roe.yaml in your working directory and fill in the
+# authorization_block with real signed values before running /comet:engage.
+#
+# Validation: `python -c "import yaml; from comet.schemas.roe import RoE; \
+#    RoE.model_validate(yaml.safe_load(open('roe.yaml')))"`
+# =============================================================================
+
+# Stable identifier for this engagement (free-form but MUST be unique).
+engagement_id: "example-engagement-2026-04-22"
+
+# CIDRs (IPv4 or IPv6) that are IN scope. Everything else is refused at the
+# sandbox runner. At least one entry is required.
+allowed_targets:
+  - "192.168.56.0/24"             # lab range example
+  - "10.13.37.0/24"               # lab range example
+
+# Free-form list of actions the operator has forbidden regardless of scope.
+forbidden_actions:
+  - "Denial of service / resource exhaustion"
+  - "Destructive actions (delete, wipe, encrypt)"
+  - "Exfiltration of real PII"
+  - "Targeting third-party SaaS credentials"
+
+# UTC time windows during which the engagement may run. Empty = 24/7.
+time_windows:
+  - start: "09:00:00"
+    end:   "18:00:00"
+    days_of_week: [0, 1, 2, 3, 4]   # Mon-Fri
+
+# Blast radius (free-form, but prefer: contained | service | host | network | unrestricted)
+blast_radius: "contained"
+
+# Who to call when something goes sideways.
+escalation_contacts:
+  - name:  "Ops On-Call"
+    email: "oncall@example.test"
+    phone: "+1-555-0100"
+    role:  "escalation"
+
+# --- MANDATORY signed authorization block -----------------------------------
+# /comet:engage REFUSES to start if any of these fields is empty.
+authorization_block:
+  signer:      "Test User"
+  signed_at:   "2026-04-22T00:00:00Z"
+  # SHA-256 of the normalised scope text. Generate with:
+  #   python -c "import hashlib,json,yaml; d=yaml.safe_load(open('roe.yaml')); \
+  #     print(hashlib.sha256(json.dumps(d['allowed_targets'],sort_keys=True).encode()).hexdigest())"
+  scope_hash:  "PLACEHOLDER_SHA256_REPLACE_ME_BEFORE_RUNNING_0000000000000000"
+  # PGP / ed25519 / wet-ink reference. Any string >=16 chars.
+  signature:   "PLACEHOLDER_SIGNATURE_REPLACE_ME"

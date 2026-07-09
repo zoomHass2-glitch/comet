@@ -1,0 +1,46 @@
+{
+  "name": "comet",
+  "version": "0.7.0",
+  "description": "Autonomous red-team kill-chain on Claude Code + OMC. Comet is a fork of Decepticon re-architected to remove LangGraph/LiteLLM/Docker-socket exposure.",
+  "author": {
+    "name": "I7",
+    "email": "zoomHass2@icloud.com"
+  },
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/zoomHass2-glitch/comet",
+  "keywords": ["red-team", "security", "kill-chain", "mitre-attack", "purple-team", "omc"],
+  "commands": [
+    "./skills/comet-engage/SKILL.md",
+    "./skills/comet-opplan/SKILL.md",
+    "./skills/comet-sliver/SKILL.md",
+    "./skills/comet-vaccine/SKILL.md"
+  ],
+  "agents": [
+    "./agents/opplan-architect.md",
+    "./agents/recon.md",
+    "./agents/execution.md",
+    "./agents/zfp-verifier.md",
+    "./agents/initial-access.md",
+    "./agents/persistence.md",
+    "./agents/privilege-escalation.md",
+    "./agents/defense-evasion.md",
+    "./agents/credential-access.md",
+    "./agents/discovery.md",
+    "./agents/lateral-movement.md",
+    "./agents/collection.md",
+    "./agents/exfiltration.md",
+    "./agents/impact.md",
+    "./agents/defender.md",
+    "./agents/kg-curator.md",
+    "./agents/vulnresearcher.md"
+  ],
+  "hooks": {
+    "PostToolUse": "./hooks/post-tool-use-sanitize.mjs",
+    "UserPromptSubmit": "./hooks/keyword-triggers.mjs"
+  },
+  "phase": 7,
+  "engines": {
+    "python": ">=3.10",
+    "node": ">=18"
+  }
+}

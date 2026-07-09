@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability (private)
+    url: https://github.com/zoomHass2-glitch/comet/security/advisories/new
+    about: Report a vulnerability in Comet privately. Do not open a public issue.

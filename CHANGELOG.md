@@ -38,6 +38,11 @@ with a hermetic 118-check smoke suite running in CI.
   non-interactively. Switched to recipient/identity mode using an `age-keygen`
   keypair; the `openssl` fallback is unchanged. The `age` backend now requires
   both `age` and `age-keygen`.
+- **CVE cache on Python < 3.11.** `_load_cache` parsed the cached timestamp with
+  `datetime.fromisoformat`, which rejects the trailing `Z` that pydantic emits
+  until Python 3.11 — so every cache read raised and fell through to a network
+  call. Parsing now goes through the pydantic model, which handles `Z` on all
+  supported versions.
 
 ### Notes
 - Comet is a fork of [PurpleAILAB/Decepticon](https://github.com/PurpleAILAB/Decepticon)

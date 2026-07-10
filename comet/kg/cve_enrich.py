@@ -72,10 +72,12 @@ def _load_cache(cve_id: str) -> CVERecord | None:
         return None
     try:
         raw = json.loads(p.read_text(encoding="utf-8"))
-        fetched = datetime.fromisoformat(raw["fetched_at"])
-        if datetime.now(timezone.utc) - fetched > CACHE_TTL:
+        # Let pydantic parse fetched_at — datetime.fromisoformat() cannot handle
+        # the trailing 'Z' that pydantic emits until Python 3.11.
+        rec = CVERecord(**raw)
+        if datetime.now(timezone.utc) - rec.fetched_at > CACHE_TTL:
             return None
-        return CVERecord(**raw)
+        return rec
     except Exception as e:
         log.warning("cache read failed for %s: %s", cve_id, e)
         return None
